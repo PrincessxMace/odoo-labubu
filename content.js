@@ -1,7 +1,7 @@
 (() => {
     const url = new URL(window.location.href);
 
-    if (url.hostname === "odoo.worksimple.de") {
+    if (url.hostname === "worksimple-de.odoo.com") {
         const banner = document.createElement("div");
         banner.textContent = "⚠ PRODUKTION ⚠";
         // pointer-events: none, damit die Odoo-Navbar darunter klickbar bleibt
