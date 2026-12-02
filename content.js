@@ -2,17 +2,22 @@
     const url = new URL(window.location.href);
 
     if (url.hostname === "worksimple-de.odoo.com") {
-        const banner = document.createElement("div");
-        banner.textContent = "⚠ PRODUKTION ⚠";
-        // pointer-events: none, damit die Odoo-Navbar darunter klickbar bleibt
-        banner.style.cssText =
-            "position:fixed;top:0;left:0;right:0;z-index:2147483647;pointer-events:none;" +
-            "background:#d00;color:#fff;font:bold 14px system-ui,sans-serif;text-align:center;" +
-            "padding:4px;animation:labubu-blink 1s steps(1) infinite";
+        const banners = ["top", "bottom"].map((edge) => {
+            const banner = document.createElement("div");
+            banner.textContent = "⚠ ☢ 🚨 ⚠ PRODUKTION ⚠ 🚨 ☢ ⚠ PRODUKTION ⚠ 🚨 ☢ ⚠";
+            // pointer-events: none, damit die Odoo-Navbar darunter klickbar bleibt
+            banner.style.cssText =
+                `position:fixed;${edge}:0;left:0;right:0;z-index:2147483647;pointer-events:none;` +
+                "background:#ff10f0;color:#fff;font:bold 14px system-ui,sans-serif;text-align:center;" +
+                "padding:4px;white-space:nowrap;overflow:hidden;" +
+                "text-shadow:0 0 4px #fff,0 0 8px #ff10f0;box-shadow:0 0 12px #ff10f0,0 0 24px #ff10f0;" +
+                "animation:labubu-blink 1s steps(1) infinite";
+            return banner;
+        });
         const style = document.createElement("style");
         style.textContent = "@keyframes labubu-blink{50%{opacity:0}}";
         // document_start: body gibt es noch nicht, documentElement schon
-        document.documentElement.append(style, banner);
+        document.documentElement.append(style, ...banners);
         return;
     }
 
