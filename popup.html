@@ -105,6 +105,11 @@
             border-color: #7c5cfc;
         }
 
+        #prodToggle:checked+.slider {
+            background: #a8107a;
+            border-color: #ff10f0;
+        }
+
         input:checked+.slider::before {
             transform: translateX(20px);
             background: #fff;
@@ -178,7 +183,14 @@
         </select>
     </div>
     <p id="hint"></p>
-    <footer>debug=&#x2665; only on dev &amp; local</footer>
+    <div class="mode-row">
+        <label for="prodToggle">Debug auch in Prod</label>
+        <label class="switch">
+            <input type="checkbox" id="prodToggle">
+            <span class="slider"></span>
+        </label>
+    </div>
+    <footer>debug=&#x2665; on dev &amp; local, prod only with toggle</footer>
     <script src="popup.js"></script>
 </body>
 
