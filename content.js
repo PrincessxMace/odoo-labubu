@@ -1,7 +1,15 @@
 (() => {
     const url = new URL(window.location.href);
 
-    if (url.hostname === "worksimple-de.odoo.com") {
+    // Odoo.sh: Produktion läuft auf <projekt>.odoo.com, Staging und Dev auf *.dev.odoo.com.
+    // Die Seiten von Odoo selbst (Doku, Login, Apps) sind keine Produktion.
+    const ODOO_OWN_HOSTS = ["www.odoo.com", "accounts.odoo.com", "apps.odoo.com", "upgrade.odoo.com", "runbot.odoo.com"];
+    const isProd =
+        url.hostname.endsWith(".odoo.com") &&
+        !url.hostname.endsWith(".dev.odoo.com") &&
+        !ODOO_OWN_HOSTS.includes(url.hostname);
+
+    if (isProd) {
         const banners = ["top", "bottom"].map((edge) => {
             const banner = document.createElement("div");
             banner.textContent = "⚠ ☢ 🚨 ⚠ PRODUKTION ⚠ 🚨 ☢ ⚠ PRODUKTION ⚠ 🚨 ☢ ⚠";
