@@ -2,6 +2,8 @@
 
 Firefox extension that automatically appends `debug=Labubu` to Odoo URLs on dev and local instances.
 
+Every production Odoo (`*.odoo.com` except `*.dev.odoo.com` and Odoo's own sites) gets a blinking banner. Debug there only with the second toggle "Debug auch in Prod" (off by default).
+
 ## Build
 
 ```powershell
